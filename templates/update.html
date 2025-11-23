@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+<!-- Page Title -->
+<h1 class="page-title" style="text-align:center;">Update Product</h1>
+
+<form action="{% url 'update-product' product.id %}" method="post" enctype="multipart/form-data">{% csrf_token %}
+
+  <label>Name</label>
+  <input type="text" value="{{ product.name}}" name="name">
+
+  <label>Price</label>
+  <input type="number" value="{{ product.price}}" name="price">
+
+  <label>Image File</label>
+  <img src="{{ product.image.url }}" style="300px">
+  <input type="file" name="image">
+
+  <label>Description</label>
+  <textarea rows="5" name="desc">{{ product.desc }}</textarea>
+
+  <!-- Checkbox in row -->
+  <div class="check-row">
+    <input type="checkbox" id="isActive" checked>
+    <label class="check-label" for="isActive">Is Active</label>
+  </div>
+
+  <div class="button-row">
+      <a href="{% url 'list-product' %}"><button type="button" class="btn cancel-btn">Cancel</button></a>
+      <button type="submit" class="btn save-btn">Save</button>
+    </div>
+  </form>
+
+</body>
+</html>

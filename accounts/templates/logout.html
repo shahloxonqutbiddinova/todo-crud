@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logout | CodingNepal</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+  <script>
+    function confirmLogout(event) {
+      event.preventDefault();
+      let confirmAction = confirm("Rostan ham chiqib ketasizmi?");
+      if (confirmAction) {
+        window.location.href = "{% url 'logout' %}";
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="wrapper">
+    <h2>Logout</h2>
+    <p>Chiqish uchun quyidagi tugmani bosing:</p>
+    <a href="#" onclick="confirmLogout(event)" class="btn">Logout</a>
+    <div class="back">
+      <p><a href="{% url 'index' %}">Orqaga qaytish</a></p>
+    </div>
+  </div>
+</body>
+</html>

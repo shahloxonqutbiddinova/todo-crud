@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+
+</head>
+<body>
+
+<h1 class="page-title" style="text-align:center;">Create Product</h1>
+
+<form action="{% url 'create-product' %}" method="post" enctype="multipart/form-data">{% csrf_token %}
+
+  <label>Name</label>
+  <input type="text" placeholder="{{ product.name }}" name="name">
+
+  <label>Price</label>
+  <input type="number" placeholder="{{ product.price}}" name="price">
+
+  <label>Product Image</label>
+  <input type="file" accept="image/*" name="image">
+
+  <label>Description</label>
+  <textarea rows="5" name="desc" placeholder="Product description"></textarea>
+
+  <div class="check-row">
+    <input type="checkbox" id="active">
+    <label for="active" class="check-label">Is Active</label>
+  </div>
+
+  <div class="button-row">
+    <a href="{% url 'list-product' %}"><button type="button" class="btn cancel-btn">Cancel</button></a>
+    <button type="submit" class="btn save-btn">Save</button>
+  </div>
+</form>
+
+</body>
+</html>
